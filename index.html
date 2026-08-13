@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ReuseMarket | Buy & Sell Quality Used Items</title>
+
+    <meta name="description"
+          content="ReuseMarket is an online marketplace for buying and selling quality used electronics, fashion, furniture, gaming products and more.">
+
+    <meta name="keywords"
+          content="used items, second hand, buy used products, sell used products, marketplace">
+
+    <meta name="author"
+          content="ReuseMarket">
+
+    <meta name="theme-color"
+          content="#2563eb">
+
+    <link rel="stylesheet"
+          href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+        <a href="#" class="logo">
+            Reuse<span>Market</span>
+        </a>
+
+        <button class="menu-btn"
+                onclick="toggleMenu()">
+            ☰
+        </button>
+
+        <nav id="navMenu">
+
+            <a href="#home">Home</a>
+
+            <a href="#products">Marketplace</a>
+
+            <a href="#categories">Categories</a>
+
+            <button onclick="openSellModal()"
+                    class="sell-nav">
+                Sell an Item
+            </button>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <button onclick="showFavorites()"
+                    title="Favorites">
+                ♡
+            </button>
+
+            <button onclick="openCart()"
+                    title="Cart">
+                🛒
+                <span id="cartCount">0</span>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero"
+         id="home">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            ♻️ Give good items a second life
+        </span>
+
+        <h1>
+            Buy smart.
+            <br>
+            <span>Sell smarter.</span>
+        </h1>
+
+        <p>
+            Discover quality pre-owned products at
+            great prices or sell things you no longer
+            need to people who do.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button class="primary-btn"
+                    onclick="scrollToProducts()">
+                Browse Items
+            </button>
+
+            <button class="secondary-btn"
+                    onclick="openSellModal()">
+                Start Selling
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80"
+             alt="Online marketplace">
+
+    </div>
+
+</section>
+
+
+<!-- ================= SEARCH ================= -->
+
+<section class="search-section">
+
+    <div class="search-box">
+
+        <span>🔎</span>
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search phones, laptops, shoes, furniture..."
+               oninput="searchProducts()">
+
+        <button onclick="searchProducts()">
+            Search
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories"
+         id="categories">
+
+    <div class="section-title">
+
+        <span>SHOP BY CATEGORY</span>
+
+        <h2>
+            Find what you need
+        </h2>
+
+    </div>
+
+
+    <div class="category-grid">
+
+        <button onclick="filterCategory('All')">
+            <div>🛍️</div>
+            <span>All Items</span>
+        </button>
+
+        <button onclick="filterCategory('Electronics')">
+            <div>📱</div>
+            <span>Electronics</span>
+        </button>
+
+        <button onclick="filterCategory('Gaming')">
+            <div>🎮</div>
+            <span>Gaming</span>
+        </button>
+
+        <button onclick="filterCategory('Fashion')">
+            <div>👟</div>
+            <span>Fashion</span>
+        </button>
+
+        <button onclick="filterCategory('Furniture')">
+            <div>🛋️</div>
+            <span>Furniture</span>
+        </button>
+
+        <button onclick="filterCategory('Vehicles')">
+            <div>🚗</div>
+            <span>Vehicles</span>
+        </button>
+
+        <button onclick="filterCategory('Books')">
+            <div>📚</div>
+            <span>Books</span>
+        </button>
+
+        <button onclick="filterCategory('Other')">
+            <div>📦</div>
+            <span>Other</span>
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="products"
+         id="products">
+
+    <div class="products-header">
+
+        <div>
+
+            <span class="small-title">
+                MARKETPLACE
+            </span>
+
+            <h2>
+                Recently listed
+            </h2>
+
+        </div>
+
+
+        <select id="sortSelect"
+                onchange="sortProducts()">
+
+            <option value="newest">
+                Newest
+            </option>
+
+            <option value="low">
+                Price: Low to High
+            </option>
+
+            <option value="high">
+                Price: High to Low
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div id="productGrid"
+         class="product-grid">
+
+    </div>
+
+</section>
+
+
+<!-- ================= SELL CTA ================= -->
+
+<section class="sell-banner">
+
+    <div>
+
+        <span>
+            HAVE SOMETHING TO SELL?
+        </span>
+
+        <h2>
+            Turn unused items into cash.
+        </h2>
+
+        <p>
+            List your used items and connect
+            with interested buyers.
+        </p>
+
+    </div>
+
+
+    <button onclick="openSellModal()">
+        Sell an Item →
+    </button>
+
+</section>
+
+
+<!-- ================= SELL MODAL ================= -->
+
+<div id="sellModal"
+     class="modal">
+
+    <div class="modal-box">
+
+        <button class="close"
+                onclick="closeSellModal()">
+            ×
+        </button>
+
+        <div class="modal-heading">
+
+            <span>
+                SELL ON REUSEMARKET
+            </span>
+
+            <h2>
+                List your item
+            </h2>
+
+            <p>
+                Add the details of the item you
+                want to sell.
+            </p>
+
+        </div>
+
+
+        <form id="sellForm">
+
+            <label>
+                Product name
+            </label>
+
+            <input type="text"
+                   id="itemName"
+                   placeholder="e.g. iPhone 13"
+                   required>
+
+
+            <label>
+                Price (₦)
+            </label>
+
+            <input type="number"
+                   id="itemPrice"
+                   placeholder="e.g. 350000"
+                   required>
+
+
+            <label>
+                Category
+            </label>
+
+            <select id="itemCategory"
+                    required>
+
+                <option value="Electronics">
+                    Electronics
+                </option>
+
+                <option value="Gaming">
+                    Gaming
+                </option>
+
+                <option value="Fashion">
+                    Fashion
+                </option>
+
+                <option value="Furniture">
+                    Furniture
+                </option>
+
+                <option value="Vehicles">
+                    Vehicles
+                </option>
+
+                <option value="Books">
+                    Books
+                </option>
+
+                <option value="Other">
+                    Other
+                </option>
+
+            </select>
+
+
+            <label>
+                Condition
+            </label>
+
+            <select id="itemCondition"
+                    required>
+
+                <option>
+                    Like New
+                </option>
+
+                <option>
+                    Excellent
+                </option>
+
+                <option>
+                    Very Good
+                </option>
+
+                <option>
+                    Good
+                </option>
+
+                <option>
+                    Fair
+                </option>
+
+            </select>
+
+
+            <label>
+                Location
+            </label>
+
+            <input type="text"
+                   id="itemLocation"
+                   placeholder="e.g. Warri, Delta State"
+                   required>
+
+
+            <label>
+                Description
+            </label>
+
+            <textarea id="itemDescription"
+                      placeholder="Describe your item..."
+                      required></textarea>
+
+
+            <label>
+                Product image
+            </label>
+
+            <input type="file"
+                   id="itemImage"
+                   accept="image/*">
+
+
+            <button type="submit"
+                    class="submit-btn">
+
+                Publish Listing
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= PRODUCT MODAL ================= -->
+
+<div id="productModal"
+     class="modal">
+
+    <div class="product-modal">
+
+        <button class="close"
+                onclick="closeProductModal()">
+            ×
+        </button>
+
+        <div class="product-modal-grid">
+
+            <img id="modalProductImage"
+                 src=""
+                 alt="Product">
+
+            <div class="modal-product-info">
+
+                <span id="modalCondition"
+                      class="condition">
+                </span>
+
+                <h2 id="modalProductName">
+                </h2>
+
+                <div id="modalProductPrice"
+                     class="modal-price">
+                </div>
+
+                <p id="modalProductDescription">
+                </p>
+
+                <div class="seller-info">
+
+                    <strong>
+                        📍 Location
+                    </strong>
+
+                    <span id="modalLocation">
+                    </span>
+
+                </div>
+
+                <button class="primary-btn full"
+                        onclick="addCurrentToCart()">
+
+                    Add to Cart
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CART ================= -->
+
+<div id="cartModal"
+     class="modal">
+
+    <div class="cart-box">
+
+        <button class="close"
+                onclick="closeCart()">
+            ×
+        </button>
+
+        <h2>
+            Your Cart 🛒
+        </h2>
+
+        <div id="cartItems">
+        </div>
+
+        <div class="cart-total">
+
+            <strong>
+                Total
+            </strong>
+
+            <strong id="cartTotal">
+                ₦0
+            </strong>
+
+        </div>
+
+        <button class="primary-btn full"
+                onclick="checkout()">
+
+            Continue to Checkout
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-grid">
+
+        <div>
+
+            <a href="#"
+               class="logo footer-logo">
+                Reuse<span>Market</span>
+            </a>
+
+            <p>
+                A marketplace for quality
+                pre-owned products.
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Marketplace
+            </h3>
+
+            <a href="#products">
+                Browse Items
+            </a>
+
+            <a href="#categories">
+                Categories
+            </a>
+
+            <a href="#"
+               onclick="openSellModal()">
+                Sell an Item
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h3>
+                Support
+            </h3>
+
+            <a href="#">
+                Help Center
+            </a>
+
+            <a href="#">
+                Safety
+            </a>
+
+            <a href="#">
+                Contact Us
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="copyright">
+
+        © 2026 ReuseMarket.
+        All rights reserved.
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
